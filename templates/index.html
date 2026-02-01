@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Duty Scheduler</title>
+
+<style>
+body{font-family:Arial;background:#f2f2f2;padding:30px}
+.card{background:white;padding:15px;margin-bottom:15px;border-radius:8px}
+input{width:100%;padding:6px;margin:5px 0}
+button{padding:8px 16px;background:#0984e3;color:white;border:none}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{border:1px solid #ccc;padding:8px;text-align:center}
+th{background:#333;color:white}
+</style>
+</head>
+
+<body>
+
+<h2>Duty Scheduler</h2>
+
+<form method="POST">
+
+<div class="card">
+Weeks:
+<input type="number" name="weeks" value="5">
+<p>Format: Name(F), Name(M)</p>
+</div>
+
+{% for i in range(1,5) %}
+
+<div class="card">
+<h3>Department {{i}}</h3>
+
+Cat1:
+<input name="d{{i}}c1" value="{{saved.get('d'+i|string+'c1','')}}">
+
+Cat2:
+<input name="d{{i}}c2" value="{{saved.get('d'+i|string+'c2','')}}">
+
+Cat3:
+<input name="d{{i}}c3" value="{{saved.get('d'+i|string+'c3','')}}">
+</div>
+
+{% endfor %}
+
+<button>Generate Schedule</button>
+
+</form>
+
+
+{% if rows %}
+
+<div class="card">
+
+<table>
+<tr>
+<th>Week</th>
+<th>Dept</th>
+<th>Sat Cat1</th>
+<th>Sat Cat2</th>
+<th>Sat Cat3</th>
+<th>Sunday</th>
+</tr>
+
+{% for r in rows %}
+<tr>
+{% for c in r %}
+<td>{{c}}</td>
+{% endfor %}
+</tr>
+{% endfor %}
+</table>
+
+<br>
+
+<form action="/download" method="POST">
+{% for key, value in saved.items() %}
+<input type="hidden" name="{{key}}" value="{{value}}">
+{% endfor %}
+<input type="hidden" name="weeks" value="5">
+<button>Download Excel</button>
+</form>
+
+</div>
+
+{% endif %}
+
+</body>
+</html>
